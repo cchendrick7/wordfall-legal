@@ -1,0 +1,178 @@
+/* WordFall legal pages — shared stylesheet.
+ *
+ * Goals:
+ *   - readable on phone (will be opened from in-app Settings)
+ *   - dark theme matching the game's espresso palette
+ *   - zero JS, single file CSS, served from GitHub Pages
+ *   - meets WCAG AA contrast for body text + headings
+ */
+
+:root {
+    --bg: #0F0D0C;          /* espresso, matches game boot splash */
+    --surface: #1A1614;
+    --text: #E8E2D9;
+    --text-muted: #9C9389;
+    --accent: #D7B984;       /* warm gold, matches game UI */
+    --link: #E8C896;
+    --link-hover: #F5DDB4;
+    --rule: rgba(232, 226, 217, 0.12);
+    --max-width: 720px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+                 system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+}
+
+header {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 28px 20px 0;
+}
+
+header .crumbs {
+    color: var(--text-muted);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+header .crumbs a { color: var(--text-muted); }
+header .crumbs a:hover { color: var(--text); }
+
+h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.15;
+    margin: 0 0 6px;
+    color: var(--text);
+}
+
+h1 + .meta {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 32px;
+}
+
+h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 40px 0 12px;
+    color: var(--accent);
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+    color: var(--text);
+}
+
+p { margin: 0 0 14px; }
+
+ul {
+    padding-left: 22px;
+    margin: 0 0 16px;
+}
+
+li { margin-bottom: 6px; }
+
+a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+}
+
+a:hover { color: var(--link-hover); }
+
+hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--rule);
+}
+
+code {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.92em;
+    color: var(--accent);
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    border: 1px solid var(--rule);
+}
+
+.card h3:first-child { margin-top: 0; }
+
+/* Home page list of documents */
+.doc-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+.doc-list li {
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    background: var(--surface);
+}
+
+.doc-list a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 19px;
+}
+
+.doc-list a:hover { color: var(--accent); }
+
+.doc-list .desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Tighter top-of-page on phones */
+@media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 19px; }
+    main { padding-top: 16px; }
+    header { padding-top: 16px; }
+}
